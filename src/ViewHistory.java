@@ -1,8 +1,5 @@
-import java.util.LinkedHashSet;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.stream.Collectors;
+import java.util.*;
+
 
 public class ViewHistory {
     int capacity = 50;
@@ -10,47 +7,52 @@ public class ViewHistory {
     public ViewHistory(int capacity) {
         this.capacity = capacity;
     }
-    public ViewHistory() {};
+    public ViewHistory() {}
 
 
     LinkedHashSet<Integer> history = new LinkedHashSet<>(capacity);
+
     // Добавить просмотр товара
-    public void viewProduct(int productId){
+    public void viewProduct(int productId) {
         history.remove(productId);
         history.addFirst(productId);
     }
 
     // Получить самые новые просмотры
-    public List<Integer> getNewestViews(int count){
-        return history.stream().limit(count).collect(Collectors.toList());
+    public List<Integer> getNewestViews(int count) {
+        List<Integer> list = new ArrayList<>(history);
+        System.out.println("log method getNewestViews");
+        int index = Math.min(count, list.size());
+        return list.subList(0, index);
+
     }
 
     // Получить самые старые просмотры
-    public List<Integer> getOldestViews(int count){
-        ListIterator<Integer> iterator = (ListIterator<Integer>) history.iterator();
-        List<Integer> list = new LinkedList<>();
-        while (iterator.hasNext()){
-            iterator.next();
-        }
-        for (int i = count - 1; i >= 0; i--){
-            list.add(iterator.previous());
-        }
-        return list;
+    public List<Integer> getOldestViews(int count) {
+        List<Integer> list = new ArrayList<>(history);
 
+        int index = Math.max(0, list.size() - count);
+        int size = list.size();
+        System.out.println("log method getOldestViews");
+
+        return list.subList(index, size);
     }
 
     // Удалить товар из истории
-    public void removeProductFromHistory(int productId){
+    public void removeProductFromHistory(int productId) {
         history.remove(productId);
+        System.out.println("log method removeProductFromHistory " +
+                productId);
     }
 
     // Проверить был ли товар просмотрен
-    public boolean hasViewedProduct(int productId){
+    public boolean hasViewedProduct(int productId) {
+        System.out.println("log method hasViewedProduct");
         return history.contains(productId);
     }
 
     // Показать всю историю
-    public void displayHistory(){
-        history.forEach(System.out::println);
+    public void displayHistory() {
+        System.out.println("Список в данный момент "+ history);
     }
 }
